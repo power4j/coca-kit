@@ -33,8 +33,8 @@ jobs:
             ${{ runner.os }}-build-
             ${{ runner.os }}-
 
-      - name: Deploy to staging directory
-        run: mvn clean deploy --no-transfer-progress -DskipTests=true -Dgpg.skip=true -DskipNexusStagingDeployMojo=true -DaltDeploymentRepository=pages-staging::file://${{ github.workspace }}/staging
+      - name: Build and install to staging m2
+        run: mvn clean install --no-transfer-progress -DskipTests=true -Dgpg.skip=true -Dmaven.repo.local=${{ github.workspace }}/staging-m2
 
       - name: Checkout maven-public
         uses: actions/checkout@v7
@@ -47,7 +47,7 @@ jobs:
       - name: Sync artifacts
         run: |
           mkdir -p maven-public/com/power4j
-          cp -r staging/com/power4j/* maven-public/com/power4j/
+          cp -r staging-m2/com/power4j/* maven-public/com/power4j/
 
       - name: Regenerate index.html
         run: |

@@ -34,7 +34,7 @@ jobs:
             ${{ runner.os }}-
 
       - name: Deploy to staging directory
-        run: mvn clean deploy --no-transfer-progress -DskipTests=true -Dgpg.skip=true -DaltDeploymentRepository=pages-staging::file://${{ github.workspace }}/staging
+        run: mvn clean deploy --no-transfer-progress -DskipTests=true -Dgpg.skip=true -DskipNexusStagingDeployMojo=true -DaltDeploymentRepository=pages-staging::file://${{ github.workspace }}/staging
 
       - name: Checkout maven-public
         uses: actions/checkout@v7
